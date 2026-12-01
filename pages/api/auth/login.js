@@ -68,8 +68,11 @@ export default async function handler(req, res) {
         status: user.status,
         secondaryClass: user.secondaryClass,
         course: user.course,
+        faculty: user.faculty,
+        interests: user.interests,
         bio: user.bio,
         coins: user.coins,
+        isVerified: user.isVerified,
         createdAt: user.createdAt,
       },
     })

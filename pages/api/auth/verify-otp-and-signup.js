@@ -30,7 +30,7 @@ export default async function handler(req, res) {
 
   try {
     await dbConnect()
-    const { name, email: rawEmail, username: rawUsername, password, phone, otp, school, level, course, track, state, city, country, faculty, department, interests, scholarTrack, skillDomain, skillLevel } = req.body
+    const { name, email: rawEmail, username: rawUsername, password, phone, otp, school, level, course, track, state, city, country, faculty, department, interests, scholarTrack, skillDomain, skillLevel, status } = req.body
 
     if (!rawEmail || !otp) {
       return res.status(400).json({ message: 'Email and 6-digit verification code are required' })
@@ -113,6 +113,7 @@ export default async function handler(req, res) {
       resetTokenExpiry: null,
       school: school || '',
       level: level || 'University',
+      status: status || 'Student',
       course: course || skillDomain || '',
       track: track || scholarTrack || 'Science',
       state: state || '',
@@ -150,8 +151,12 @@ export default async function handler(req, res) {
       username: newUser.username,
       avatar: newUser.avatar,
       level: newUser.level,
+      status: newUser.status,
       track: newUser.track,
       school: newUser.school,
+      course: newUser.course,
+      faculty: newUser.faculty,
+      interests: newUser.interests,
       coins: newUser.coins,
       isVerified: newUser.isVerified,
       isAdmin: newUser.isAdmin,
